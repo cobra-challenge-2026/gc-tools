@@ -66,7 +66,7 @@ for case in CASES:
         size = size,
         origin = origin,
         spacing = spacing,
-        padding = 0.2,
+        padding = 0.5,
         hann = 0.4 if vendor.lower() == "varian" else 0.99,
         hannY = 0.4 if vendor.lower() == "varian" else 0.99,
     )
