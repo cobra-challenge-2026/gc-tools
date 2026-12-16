@@ -126,15 +126,16 @@ def correct_i0_varian(
     air_corr = sitk.GetImageFromArray(air_corr_np)
     air_corr.CopyInformation(projections)
     
-    #Avoid division by zero
-    eps = 1e-6
-    air_corr = sitk.Maximum(air_corr, eps)
-    
     #scale air scan to acquisition settings
     ma_scan, ms_scan, _  = get_scan_parameters(scan_xml_path)
     ma_air, ms_air = (air_header[0]['KVMilliAmperes'],air_header[0]['KVMilliSeconds'])
     scale_factor = (ma_scan * ms_scan) / (ma_air * ms_air)
     air_corr = sitk.Multiply(air_corr, scale_factor)
+    
+    #Avoid division by zero
+    eps = 1e-6
+    air_corr = sitk.Maximum(air_corr, eps)
+    projections = sitk.Maximum(projections, eps)
     
     projections = sitk.Cast(projections, sitk.sitkFloat32)  
     t = sitk.Divide(projections, air_corr)
